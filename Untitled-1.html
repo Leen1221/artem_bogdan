@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Артём и Богдан - Лучшие друзья</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: "❤️";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 30px;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        .container::after {
+            content: "👬";
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 30px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1::after {
+            content: "лучшие друзья!";
+            display: block;
+            font-size: 1.5rem;
+            color: #e74c3c;
+            font-weight: normal;
+            margin-top: 5px;
+        }
+        
+        .friendship-meter {
+            width: 80%;
+            height: 30px;
+            background: #ecf0f1;
+            border-radius: 15px;
+            margin: 30px auto;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .friendship-level {
+            height: 100%;
+            width: 99.9%;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            border-radius: 15px;
+            animation: fill 2s ease-out;
+        }
+        
+        .meter-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .duo-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 40px 0;
+            gap: 20px;
+        }
+        
+        .friend {
+            flex: 1;
+            min-width: 250px;
+            padding: 25px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .artem {
+            background: #e8f4fc;
+            border: 3px solid #3498db;
+        }
+        
+        .bogdan {
+            background: #f0f8e8;
+            border: 3px solid #2ecc71;
+        }
+        
+        .friend:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .emoji {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .name {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed;
+        }
+        
+        .artem .name {
+            color: #2980b9;
+            border-bottom-color: #3498db;
+        }
+        
+        .bogdan .name {
+            color: #27ae60;
+            border-bottom-color: #2ecc71;
+        }
+        
+        .traits {
+            list-style: none;
+            text-align: left;
+            margin-top: 15px;
+        }
+        
+        .traits li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .traits li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        
+        .joint-moments {
+            background: #fff9e6;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #f39c12;
+        }
+        
+        .moment {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .moment:hover {
+            transform: scale(1.02);
+        }
+        
+        .moment-emoji {
+            font-size: 2rem;
+            margin-right: 15px;
+            min-width: 50px;
+        }
+        
+        .quote {
+            font-style: italic;
+            color: #7f8c8d;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 4px solid #9b59b6;
+        }
+        
+        .signature {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 1.2rem;
+            color: #7f8c8d;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        @keyframes fill {
+            from { width: 0%; }
+            to { width: 99.9%; }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .duo-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Артём & Богдан</h1>
+        
+        <div class="friendship-meter">
+            <div class="friendship-level"></div>
+            <div class="meter-text">Уровень дружбы: 99.9%</div>
+        </div>
+        
+        <div class="duo-container">
+            <div class="friend artem">
+                <span class="emoji">🚀</span>
+                <div class="name">Артём</div>
+                <p>Генератор идей и главный по приключениям</p>
+                <ul class="traits">
+                    <li>Всегда находит самое интересное</li>
+                    <li>Мастер розыгрышей</li>
+                    <li>Знает все лучшие мемы</li>
+                    <li>Оптимист по жизни</li>
+                </ul>
+            </div>
+            
+            <div class="friend bogdan">
+                <span class="emoji">🧠</span>
+                <div class="name">Богдан</div>
+                <p>Голос разума и лучший советчик</p>
+                <ul class="traits">
+                    <li>Всегда поможет в трудную минуту</li>
+                    <li>Хранитель секретов</li>
+                    <li>Умеет слушать</li>
+                    <li>Надежный как швейцарские часы</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="joint-moments">
+            <h2>🤝 Их знаменитые моменты:</h2>
+            <div class="moment">
+                <span class="moment-emoji">🎮</span>
+                <div>Геймерские ночи до рассвета с пиццей и смехом</div>
+            </div>
+            <div class="moment">
+                <span class="moment-emoji">🏕️</span>
+                <div>Поездки на природу, где Артём разжигал костёр, а Богдан готовил еду</div>
+            </div>
+            <div class="moment">
+                <span class="moment-emoji">😂</span>
+                <div>Смех до слёз над старыми фотографиями</div>
+            </div>
+            <div class="moment">
+                <span class="moment-emoji">🤝</span>
+                <div>Поддержка друг друга в самые важные моменты жизни</div>
+            </div>
+        </div>
+        
+        <div class="quote">
+            "Артём без Богдана — как компьютер без интернета. <br>
+            Богдан без Артёма — как интернет без мемов. <br>
+            Вместе — они неразлучный дуэт!"
+        </div>
+        
+        <div class="signature">
+            <div>Создано с ❤️</div>
+            <div>Дружба с: 20XX года</div>
+        </div>
+    </div>
+    
+    <script>
+        // Анимация для элементов при скролле
+        document.addEventListener('DOMContentLoaded', function() {
+            const friends = document.querySelectorAll('.friend');
+            const moments = document.querySelectorAll('.moment');
+            
+            friends.forEach((friend, index) => {
+                friend.style.opacity = '0';
+                friend.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    friend.style.transition = 'all 0.8s ease';
+                    friend.style.opacity = '1';
+                    friend.style.transform = 'translateY(0)';
+                }, 300 + index * 200);
+            });
+            
+            // Мигание сердечка в заголовке
+            const title = document.querySelector('h1');
+            setInterval(() => {
+                title.style.color = title.style.color === 'rgb(231, 76, 60)' ? '#2c3e50' : '#e74c3c';
+            }, 1000);
+            
+            // Случайные эмодзи для друзей (можно добавить больше)
+            const artemEmojis = ['🚀', '🎯', '🔥', '⭐', '⚡'];
+            const bogdanEmojis = ['🧠', '📚', '💡', '🎓', '🛡️'];
+            
+            document.querySelector('.artem .emoji').addEventListener('click', function() {
+                const randomEmoji = artemEmojis[Math.floor(Math.random() * artemEmojis.length)];
+                this.textContent = randomEmoji;
+            });
+            
+            document.querySelector('.bogdan .emoji').addEventListener('click', function() {
+                const randomEmoji = bogdanEmojis[Math.floor(Math.random() * bogdanEmojis.length)];
+                this.textContent = randomEmoji;
+            });
+        });
+    </script>
+</body>
+</html>
